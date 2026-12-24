@@ -13,9 +13,9 @@ Dernière mise à jour : 2026-12-24 (AceDB-3.0 révision 40 pour la prochaine ve
 | Élément | État |
 |---|---|
 | Version | **`1.2.1` publiée en release le 2026-11-23** (PR #33, tag `1.2.1` sur `42e6c8c`, workflow vert : release GitHub + `nxPanels-1.2.1.zip` envoyé sur CurseForge pour Retail 12.0.0–12.1.5, TBC Anniversary 2.5.5 / 2.5.6 et Forever 1.60.1). Avant : `1.2.0` publiée le 2026-11-04 (PR #29, tag `1.2.0` simple, workflow vert : release GitHub + `nxPanels-1.2.0.zip` envoyé sur CurseForge pour Retail 12.0.0–12.1.5, TBC Anniversary 2.5.5 / 2.5.6 et Forever 1.60.1). Contient aussi la 1.1.2 jamais publiée seule. Avant : `1.1.1` (2026-10-23), `1.1.0` (2026-10-23), `1.0.0` (2026-09-29) |
-| Branche de travail | `feature/acedb-40` (AceDB-3.0 révision 40, voir section 7 nonies) |
+| Branche de travail | Aucune en cours. `feature/acedb-40` fusionnée (PR #36, 2026-12-24, voir section 7 nonies) |
 | Pull request | PR #1 à #29 fusionnées dans `main`. #29 (2026-11-04) : version 1.2.0. #28 (2026-10-26) : revue du code et sens de répétition. #24 (Dependabot, 2026-10-25) : `actions/checkout` v4 → v7 et `actions/upload-artifact` v4 → v7 |
-| `main` | tag `1.2.1` (version publiée) + suivi (PR #35) + packager 2.7.0 (PR #34) ; addon inchangé depuis le tag |
+| `main` | tag `1.2.1` (version publiée) + suivi (PR #35) + packager 2.7.0 (PR #34) + AceDB-3.0 révision 40 (PR #36) |
 | Logo | ✅ 2026-09-28 (PR #4) : version stylisée (ChatGPT) pour GitHub / CurseForge dans `docs/media/`, version simplifiée (`docs/media/icon.svg` → `nxPanels/Media/icon.tga`) pour le jeu. Détails : `PUBLICATION.md` section 7. Icône vérifiée en jeu (Retail et Forever) le 2026-09-29. Reste : image sociale à envoyer à la main (Settings → Social preview) |
 | Installé sur Mac | Retail (`/Applications/World of Warcraft/_retail_`, compte DARKICE7, aucune donnée kgPanels : test de première installation) via `WOW_DIR="/Applications/World of Warcraft" bash tools/deploy.sh retail`. Forever pas encore lancé sur ce Mac. Test en jeu à faire |
 | Tests hors jeu | Tous verts : `bash tools/tests/run-all.sh` (contrôle statique `tools/lint.sh`, puis migrate, original, handinstall, empty, nolibs, notloaded, forever, tbc, zhcn, options ×11 langues) + `real` avec les vraies données |
@@ -336,7 +336,7 @@ Avant publication (fait) : version 1.2.1 dans les 5 TOC, CHANGELOG daté, `migra
 
 ## 7 nonies. Prochaine version (depuis le 2026-12-24)
 
-- **AceDB-3.0 révision 40** (`feature/acedb-40`, master Ace3 `ac3d122`, copie exacte). Ne change que WoW Forever : les royaumes RP-PvP ont leur propre clé de royaume (`RP-PvP` au lieu de `RP` ; nxPanels n'enregistre rien par royaume) et le nom de famille du personnage est supposé toujours présent (sans lui, AceDB lèverait une erreur au chargement). Vérifié dans les sauvegardes Forever du mainteneur : les 5 personnages Forever ont une clé « Prénom Nom ». Clé de personnage inchangée, donc profils conservés. Tests ajoutés au scénario `forever` ; `migrate`, `original` et `real` verts. Reste : démarrage à vérifier en jeu sur les 3 clients.
+- **AceDB-3.0 révision 40** (`feature/acedb-40`, master Ace3 `ac3d122`, copie exacte). Ne change que WoW Forever : les royaumes RP-PvP ont leur propre clé de royaume (`RP-PvP` au lieu de `RP` ; nxPanels n'enregistre rien par royaume) et le nom de famille du personnage est supposé toujours présent (sans lui, AceDB lèverait une erreur au chargement). Vérifié dans les sauvegardes Forever du mainteneur : les 5 personnages Forever ont une clé « Prénom Nom ». Clé de personnage inchangée, donc profils conservés. Tests ajoutés au scénario `forever` ; `migrate`, `original` et `real` verts. Test en jeu du mainteneur (2026-12-24) : démarrage et profil bons. PR #36.
 - **Packager BigWigs 2.7.0** (PR #34, fusionnée) : zip identique à celui de la 2.6.1 en construction de test. Premier envoi réel à CurseForge à surveiller à la prochaine version ; un échec CurseForge arrête désormais tout avant la release GitHub. `CF_API_KEY` et `GITHUB_OAUTH` marchent toujours mais sont obsolètes (`CF_API_TOKEN`, `GH_API_TOKEN`).
 
 ## 8. Reprendre le travail
