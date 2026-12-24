@@ -2,7 +2,7 @@
 
 Les librairies sont intégrées directement dans l'addon. Avant chaque release, lancer `tools/check-libs.sh` pour comparer ces versions aux dernières disponibles.
 
-Dernière mise à jour : 2026-10-23
+Dernière mise à jour : 2026-12-24
 
 ## Socle — `nxPanels/Libs`
 
@@ -10,7 +10,7 @@ Dernière mise à jour : 2026-10-23
 |---|---|---|---|
 | LibStub | 2 | [WoWUIDev/Ace3](https://github.com/WoWUIDev/Ace3) | master `a360495` |
 | CallbackHandler-1.0 | 8 | [WoWUIDev/Ace3](https://github.com/WoWUIDev/Ace3) | master `a360495` |
-| AceDB-3.0 | 39 | [WoWUIDev/Ace3](https://github.com/WoWUIDev/Ace3) | master `a360495` (compatibilité WoW Forever, absente de la release r1403) |
+| AceDB-3.0 | 40 | [WoWUIDev/Ace3](https://github.com/WoWUIDev/Ace3) | master `ac3d122` (compatibilité WoW Forever, absente de la release r1403) |
 | AceLocale-3.0 | 6 | [WoWUIDev/Ace3](https://github.com/WoWUIDev/Ace3) | master `a360495` |
 | AceSerializer-3.0 | 5 | [WoWUIDev/Ace3](https://github.com/WoWUIDev/Ace3) | master `a360495` |
 | LibSharedMedia-3.0 | 12000005 | [WowAce SVN](https://repos.wowace.com/wow/libsharedmedia-3-0/trunk/) | trunk r185. Signale un fichier inconnu du jeu ou hors du dossier Interface par une erreur Lua (`geterrorhandler`) : nxPanels ne lui transmet que les fichiers connus (`Media:Share`) |
