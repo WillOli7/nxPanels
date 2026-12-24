@@ -807,6 +807,34 @@ if scenario == "migrate" or scenario == "forever" or scenario == "tbc" or scenar
 	check(db.profiles.Default.specLayouts[specs[2].key] == nil, "deleted layout removed from the specs")
 	setSpec(nil)
 
+	if scenario == "forever" then
+		-- AceDB on the real WoW Forever client: names are unique per region, with a surname.
+		-- The character key must stay "Name Surname", or players lose their profile choice.
+		local function aceKeys(...)
+			local active = {}
+			for _, rule in ipairs({ ... }) do active[rule] = true end
+			local lib = {}
+			local env = setmetatable({
+				LibStub = setmetatable({
+					NewLibrary = function() return lib end,
+					GetLibrary = function(_, ...) return LibStub:GetLibrary(...) end,
+				}, { __call = function(_, ...) return LibStub(...) end }),
+				RegionalUniqueNamesEnabled = function() return true end,
+				UnitNameUnmodified = function() return "Muse", "Poubelle" end,
+				Enum = { GameRule = { HardcoreRuleset = "HC", RPRuleset = "RP", PvPRuleset = "PvP" } },
+				C_GameRules = { IsGameRuleActive = function(rule) return active[rule] or false end },
+			}, { __index = _G })
+			setfenv(assert(loadfile("nxPanels/Libs/AceDB-3.0/AceDB-3.0.lua")), env)()
+			local sv = { profileKeys = { ["Muse Poubelle"] = "Raid" }, profiles = { Raid = {} } }
+			local keysDB = lib:New(sv, nil, true)
+			return keysDB.keys.char, keysDB.keys.realm, keysDB:GetCurrentProfile()
+		end
+		for realm, rules in pairs({ PvE = {}, PvP = { "PvP" }, RP = { "RP" }, ["RP-PvP"] = { "RP", "PvP" }, Hardcore = { "HC" } }) do
+			local char, realmKey, profile = aceKeys(unpack(rules))
+			check(char == "Muse Poubelle" and profile == "Raid", "AceDB on Forever: character key and profile kept (" .. realm .. ")")
+			check(realmKey == realm, "AceDB on Forever: realm type " .. realm)
+		end
+	end
 	if scenario == "tbc" then
 		SlashCmdList.NXPANELS("status")
 		check(printed(L["CLIENT_ANNIVERSARY"]), "client named in /nxp status")
